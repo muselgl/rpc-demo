@@ -1,0 +1,2 @@
+com.study.rpc.serialize.HessianSerializer
+com.study.rpc.serialize.JsonSerializer

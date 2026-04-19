@@ -1,0 +1,2 @@
+com.study.rpc.compress.GzipCompression
+com.study.rpc.compress.NoneCompression

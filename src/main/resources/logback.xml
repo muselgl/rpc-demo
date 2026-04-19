@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration scan="true" scanPeriod="30 seconds">
+
+    <!-- ===================== 基础属性 ===================== -->
+
+    <!-- 日志目录 -->
+    <property name="LOG_HOME" value="logs"/>
+
+    <!-- 应用名（可改成你的项目名） -->
+    <property name="APP_NAME" value="rpc-client"/>
+
+    <!-- ===================== 日志格式 ===================== -->
+
+    <!-- 控制台日志格式 -->
+    <property name="CONSOLE_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"/>
+
+    <!-- 文件日志格式 -->
+    <property name="FILE_PATTERN"
+              value="%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"/>
+
+    <!-- ===================== Appenders ===================== -->
+
+    <!-- 控制台 -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>${CONSOLE_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- 滚动文件（按天 + 按大小） -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_HOME}/${APP_NAME}.log</file>
+
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <!-- 按天 + 索引 -->
+            <fileNamePattern>
+                ${LOG_HOME}/${APP_NAME}.%d{yyyy-MM-dd}.%i.log
+            </fileNamePattern>
+
+            <!-- 单文件最大大小 -->
+            <timeBasedFileNamingAndTriggeringPolicy
+                    class="ch.qos.logback.core.rolling.SizeAndTimeBasedFNATP">
+                <maxFileSize>50MB</maxFileSize>
+            </timeBasedFileNamingAndTriggeringPolicy>
+
+            <!-- 保留天数 -->
+            <maxHistory>14</maxHistory>
+
+            <!-- 所有历史日志最大占用 -->
+            <totalSizeCap>2GB</totalSizeCap>
+        </rollingPolicy>
+
+        <encoder>
+            <pattern>${FILE_PATTERN}</pattern>
+            <charset>UTF-8</charset>
+        </encoder>
+    </appender>
+
+    <!-- ===================== 日志级别 ===================== -->
+
+    <!-- 根日志 -->
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+    <logger name="com.study.rpc" level="DEBUG"/>
+    <logger name="io.netty" level="INFO"/>
+    <logger name="org.apache.zookeeper" level="WARN"/>
+
+</configuration>
